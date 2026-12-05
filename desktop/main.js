@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, safeStorage, Menu, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, safeStorage, Menu, shell, net } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -106,18 +106,11 @@ function licenseStatus() {
 }
 
 async function activateLicense(key) {
-  let response;
-  try {
-    response = await fetch(`${LICENSE_API}/api/activate`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({ licenseKey: key, deviceId: machineId, deviceName: `${process.platform} ${process.arch}`, appVersion: app.getVersion() })
-    });
-  } catch (error) {
-    const code = error?.cause?.code || error?.cause?.message || error?.message || 'unknown';
-    throw new Error(`فشل الاتصال بخادم التفعيل (${LICENSE_API}). التفاصيل: ${code}`);
-  }
+  const response = await net.fetch(`${LICENSE_API}/api/activate`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ licenseKey: key, deviceId: machineId, deviceName: `${process.platform} ${process.arch}`, appVersion: app.getVersion() })
+  });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.token) throw new Error(result.message || 'تعذر تفعيل الترخيص.');
   const payload = verifySignedLicense(result.token);
@@ -130,7 +123,7 @@ async function refreshStoredLicense() {
   const saved = readLicense();
   if (!saved?.token) return false;
   try {
-    const response = await fetch(`${LICENSE_API}/api/refresh`, {
+    const response = await net.fetch(`${LICENSE_API}/api/refresh`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ token: saved.token, deviceId: machineId })
     });
