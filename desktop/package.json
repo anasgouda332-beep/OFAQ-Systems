@@ -28,7 +28,8 @@
       "license.html",
       "license-renderer.js",
       "public.pem",
-      "config.json"
+      "config.json",
+      "frontend/**/*"
     ],
     "extraMetadata": {
       "main": "main.js"
