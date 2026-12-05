@@ -106,11 +106,18 @@ function licenseStatus() {
 }
 
 async function activateLicense(key) {
-  const response = await fetch(`${LICENSE_API}/api/activate`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ licenseKey: key, deviceId: machineId, deviceName: `${process.platform} ${process.arch}`, appVersion: app.getVersion() })
-  });
+  let response;
+  try {
+    response = await fetch(`${LICENSE_API}/api/activate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({ licenseKey: key, deviceId: machineId, deviceName: `${process.platform} ${process.arch}`, appVersion: app.getVersion() })
+    });
+  } catch (error) {
+    const code = error?.cause?.code || error?.cause?.message || error?.message || 'unknown';
+    throw new Error(`فشل الاتصال بخادم التفعيل (${LICENSE_API}). التفاصيل: ${code}`);
+  }
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.token) throw new Error(result.message || 'تعذر تفعيل الترخيص.');
   const payload = verifySignedLicense(result.token);
