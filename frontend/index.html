@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofaq Systems</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- SheetJS (XLSX) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            safa: {
+              navy: '#061524',
+              blue: '#1e40af',
+              emerald: '#10b981',
+              light: '#f0fdf4',
+              teal: '#0d9488'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  
+
+  
+
+
+  
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme before the page paints to avoid a light-mode flash.
+    try {
+      if (localStorage.getItem('ofaq_hr_theme') === 'dark') {
+        document.documentElement.setAttribute('data-ofaq-theme', 'dark');
+        document.documentElement.classList.add('ofaq-dark-start');
+      } else {
+        document.documentElement.setAttribute('data-ofaq-theme', 'light');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    html.ofaq-dark-start body { background:#0b1724 !important; color:#e5edf5 !important; }
+    html.ofaq-dark-start body > #company-showcase-screen,
+    html.ofaq-dark-start body > #app-main { color:#e5edf5; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+  <div id="ofaq-startup-loader" role="status" aria-live="polite">
+    <div class="ofaq-loader-content">
+      <div class="ofaq-loader-logo-wrap">
+        <img id="ofaq-loader-logo" src="" alt="Ofoq Systems Logo" />
+      </div>
+      <div class="ofaq-loader-title">Welcome To Ofoq Systems</div>
+      <div class="ofaq-loader-subtitle">Human Resources Management</div>
+      <div class="ofaq-loader-track"><span></span></div>
+    </div>
+  </div>
+
+
+  <!-- طبقة العلامة المائية -->
+  <div class="pharma-watermark-bg no-print" aria-hidden="true"></div>
+
+  <!-- الواجهة التعريفية الرئيسية للشركة (تظهر عند الفتح للعرض على العملاء) -->
+  <section id="company-showcase-screen" class="content-layer bg-white flex-1 flex flex-col justify-between no-print">
+    <!-- شريط علوي تعريفي للشركة -->
+    <div class="bg-gradient-to-l from-[#051220] via-[#0b253f] to-[#064e3b] text-white border-b-2 border-emerald-500/40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full overflow-hidden bg-white border border-emerald-400/60 shrink-0 flex items-center justify-center">
+            <img id="showcase-header-logo" src="" alt="Ofaq Systems" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-black text-emerald-300">Ofaq Systems • أفق سيستمز</div>
+            <div class="text-[11px] text-slate-300 font-semibold">IT SOLUTIONS &amp; BUSINESS SYSTEMS</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+
+          <button type="button" onclick="openLoginModalFromShowcase()"
+            class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black px-4 py-2 rounded-xl shadow transition cursor-pointer">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            دخول النظام
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- محتوى الواجهة الرئيسية -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full space-y-10">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-3.5 py-1 rounded-full">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+            حلول تقنية وأنظمة إدارة مؤسسية
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+            منظومات متكاملة لإدارة الأعمال، الحضور والرواتب، والبنية التحتية
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            نقدم في <strong class="text-emerald-700">Ofaq Systems (أفق سيستمز)</strong> حلولاً عملية وموثوقة للشركات والمستودعات والمكاتب الإدارية، تجمع بين دقة المتابعة، وسهولة الاستخدام، وتقارير واضحة جاهزة للاعتماد والطباعة.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="openLoginModalFromShowcase()"
+              class="inline-flex items-center gap-2 bg-[#061524] hover:bg-slate-800 text-white text-sm font-extrabold px-6 py-3 rounded-xl shadow-md transition cursor-pointer">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i>
+              الانتقال إلى شاشة الدخول
+            </button>
+
+            <a href="https://wa.me/201007292244?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20OFAQ%20HR" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-sm font-extrabold px-5 py-3 rounded-xl transition">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-700"></i>
+              <span>تواصل معنا عبر WhatsApp: <strong dir="ltr">01007292244</strong></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col items-center justify-center text-center">
+          <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden bg-white border-4 border-emerald-500/40 shadow-xl flex items-center justify-center">
+            <img id="showcase-hero-logo" src="" alt="شعار Ofaq Systems الدائري" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <p class="text-xs font-bold text-slate-500 mt-4">Ofaq Systems • أفق سيستمز للحلول التقنية والأنظمة الإدارية</p>
+        </div>
+      </div>
+
+      <!-- بطاقات خدمات الشركة -->
+      <div id="company-services" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-emerald-400 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mb-4">
+              <i data-lucide="clock-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-black text-slate-900 mb-2">إدارة الحضور والانصراف والرواتب</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              معالجة سجلات البصمة، احتساب ساعات العمل والتأخير والإضافي والبدلات والسلف، وإصدار كشوف ومفردات مرتبات دقيقة.
+            </p>
+          </div>
+          <button type="button" onclick="openLoginModalFromShowcase()" class="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-900 cursor-pointer">
+            <span>فتح المنظومة</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-emerald-400 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center mb-4">
+              <i data-lucide="network" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-black text-slate-900 mb-2">تجهيز الشبكات والأنظمة المكتبية</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              تأسيس الشبكات الداخلية، إدارة الخوادم والربط عن بُعد، وضبط بيئة العمل للمكاتب والشركات والمستودعات بكفاءة عالية.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
+            <span>جاهز للتنفيذ والتوريد</span>
+          </span>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-emerald-400 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center mb-4">
+              <i data-lucide="cctv" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-black text-slate-900 mb-2">أنظمة المراقبة والدعم الفني</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              تركيب ومتابعة كاميرات المراقبة وأجهزة البصمة وتقديم الدعم الفني الدوري والطارئ لضمان استمرارية العمل دون توقف.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
+            <span>دعم فني ومتابعة مستمرة</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- فوتر الواجهة التعريفية -->
+    <footer class="bg-gradient-to-l from-[#051220] via-[#0b253f] to-[#064e3b] text-white border-t-2 border-emerald-500/40 py-5 text-center px-4">
+      <div class="text-sm font-black text-emerald-300">Ofaq Systems • أفق سيستمز IT Solutions</div>
+      <div class="text-xs text-slate-200 mt-1 flex items-center justify-center gap-2 flex-wrap">
+        <span>حلول تقنية وأنظمة إدارة متكاملة</span>
+        <span>•</span>
+        <a href="https://wa.me/201007292244?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20OFAQ%20HR" target="_blank" rel="noopener noreferrer" class="font-extrabold text-emerald-200 hover:text-white underline" dir="ltr">01007292244</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- شاشة تسجيل الدخول الدائرية -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-[#030912] via-[#071829] to-[#042f24] hidden items-center justify-center p-4 no-print">
+    <div class="bg-[#081523]/95 backdrop-blur-md rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-7 border border-emerald-400/35 text-white relative">
+      <button type="button" onclick="backToCompanyShowcase()" title="العودة إلى واجهة الشركة"
+        class="absolute top-4 left-4 inline-flex items-center gap-1 text-xs font-bold text-slate-300 hover:text-emerald-300 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 transition cursor-pointer">
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        <span>واجهة الشركة</span>
+      </button>
+
+      <div class="text-center mb-5 pt-2">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-3.5 bg-white border-2 border-emerald-400/50 login-logo-circle flex items-center justify-center">
+          <img id="login-brand-logo" src="" alt="شعار Ofaq Systems - أفق سيستمز IT Solutions" class="w-full h-full object-cover rounded-full" />
+        </div>
+        <h2 class="text-xl font-black text-emerald-400 tracking-wide">Ofaq Systems • تسجيل الدخول</h2>
+        <p class="text-xs text-slate-300 mt-1">أدخل بيانات الحساب للوصول إلى منظومة الحضور والرواتب</p>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">اسم المستخدم</label>
+          <input type="text" id="login-username" required placeholder="أدخل اسم المستخدم"
+            class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm font-bold text-white placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">كلمة المرور</label>
+          <div class="relative flex items-center">
+            <input type="password" id="login-password" required placeholder="••••"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 pl-11 text-sm font-bold text-white placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
+            <button type="button" onclick="toggleLoginPasswordVisibility()" aria-label="إظهار أو إخفاء كلمة المرور"
+              class="absolute left-3 text-slate-400 hover:text-emerald-400 transition cursor-pointer p-1">
+              <i id="login-password-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-bold text-rose-300 bg-rose-950/70 border border-rose-500/40 rounded-lg px-3 py-2">
+          اسم المستخدم أو كلمة المرور غير صحيحة.
+        </p>
+
+        <button type="submit" class="w-full bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 text-sm font-black py-3 rounded-xl shadow-lg transition cursor-pointer">
+          دخول إلى النظام
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <header id="ofaq-topbar" class="ofaq-topbar hidden content-layer" aria-label="شريط النظام">
+    <div class="ofaq-topbar-inner">
+      <button id="ofaq-menu-toggle" type="button" class="ofaq-menu-toggle" onclick="toggleOfaqSidebar()" aria-label="فتح أو طي القائمة الجانبية" aria-controls="app-sidebar" aria-expanded="true" title="القائمة الرئيسية">
+        <i data-lucide="menu"></i><span class="ofaq-menu-label">القائمة</span>
+      </button>
+      <div class="ofaq-topbar-brand"><span class="ofaq-topbar-mark"><i data-lucide="layers-3"></i></span><div><strong>OFAQ HR</strong><small>إدارة الموارد البشرية</small></div></div>
+      <div class="ofaq-topbar-spacer"></div>
+      <div class="ofaq-topbar-status"><span class="ofaq-status-dot"></span><span>مساحة العمل</span></div>
+    </div>
+  </header>
+
+  <aside id="app-sidebar" class="app-sidebar hidden content-layer" aria-label="القائمة الرئيسية">
+    <div class="sidebar-brand"><span class="sidebar-brand-mark"><i data-lucide="layout-dashboard"></i></span><div class="sidebar-brand-copy"><strong>OFAQ HR</strong><small>مساحة العمل</small></div><button id="sidebar-toggle" type="button" class="sidebar-collapse-btn" onclick="toggleOfaqSidebar()" aria-label="فتح أو طي القائمة الجانبية" aria-expanded="true" title="فتح أو طي القائمة"><i data-lucide="panel-right-close"></i></button></div>
+    <p class="sidebar-label">القائمة الرئيسية</p>
+    <button type="button" class="sidebar-link active" id="sidebar-dashboard" onclick="showDashboardHome()" title="لوحة التحكم"><i data-lucide="layout-dashboard"></i><span>لوحة التحكم</span></button>
+    <button type="button" class="sidebar-link" id="sidebar-employees" onclick="showEmployeeDirectory()" title="إدارة الموظفين"><i data-lucide="users"></i><span>إدارة الموظفين</span><span class="sidebar-arrow">‹</span></button>
+    <div class="sidebar-divider"></div><p class="sidebar-label">إدارة النظام</p>
+    <button id="btn-manage-users" type="button" class="sidebar-link" onclick="openUsersModal()" title="المستخدمون والصلاحيات"><i data-lucide="user-cog"></i><span>المستخدمون والصلاحيات</span></button>
+    <button id="btn-export-backup" type="button" class="sidebar-link" onclick="exportFullBackupJson()" title="تصدير نسخة احتياطية"><i data-lucide="database-backup"></i><span>تصدير نسخة احتياطية</span></button>
+    <label id="lbl-import-backup" class="sidebar-link sidebar-file-link" for="backup-json-input" title="استيراد نسخة احتياطية"><i data-lucide="database-restore"></i><span>استيراد نسخة احتياطية</span><input id="backup-json-input" type="file" accept=".json" class="hidden" onchange="handleBackupJsonFile(event)" /></label>
+    <button id="btn-demo-data" type="button" class="sidebar-link" onclick="loadDemoData()" title="تجربة بيانات جاهزة"><i data-lucide="sparkles"></i><span>تجربة بيانات جاهزة</span></button>
+    <button type="button" class="sidebar-link" onclick="downloadTemplateExcel()" title="تحميل نموذج Excel"><i data-lucide="file-spreadsheet"></i><span>تحميل نموذج Excel</span></button>
+    <div class="sidebar-bottom"><div id="current-user-badge" class="sidebar-user-badge"><i data-lucide="user-check"></i><span id="current-user-name"></span></div><div class="sidebar-help"><i data-lucide="headset"></i><strong>تحتاج مساعدة؟</strong><a href="https://wa.me/201007292244?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20OFAQ%20HR" target="_blank" rel="noopener">تواصل مع OFAQ</a></div><button type="button" class="sidebar-logout" onclick="logoutUser()"><i data-lucide="log-out"></i><span>تسجيل الخروج</span></button></div>
+  </aside>
+
+  <main id="app-main" class="hidden content-layer bg-white max-w-[98%] 2xl:max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-6 space-y-6 no-print">
+    <section class="dashboard-intro" aria-label="مقدمة لوحة التحكم">
+      <div>
+        <p class="dashboard-eyebrow">OFAQ SYSTEMS / HUMAN RESOURCES</p>
+        <h2>لوحة إدارة الموارد البشرية</h2>
+        <p>إدارة الحضور والانصراف والرواتب من مكان واحد.</p>
+      </div>
+      <div class="dashboard-live"><span></span> مساحة العمل</div>
+    </section>
+
+    <section class="dashboard-quick-actions" aria-label="إجراءات سريعة">
+      <div class="dashboard-quick-copy">
+        <span class="dashboard-quick-kicker">QUICK ACCESS</span>
+        <strong>ابدأ من هنا</strong>
+        <span>الوصول السريع للمهام اليومية</span>
+      </div>
+      <div class="dashboard-quick-buttons">
+        <button type="button" class="dashboard-action dashboard-action-primary" onclick="showEmployeeDirectory()">
+          <i data-lucide="users-round"></i><span>إدارة الموظفين</span>
+        </button>
+        <button type="button" class="dashboard-action" onclick="document.getElementById('excel-input')?.click()">
+          <i data-lucide="file-up"></i><span>استيراد البصمة</span>
+        </button>
+        <button type="button" class="dashboard-action" onclick="document.getElementById('month-archive-select')?.focus(); document.getElementById('month-archive-select')?.scrollIntoView({behavior:'smooth',block:'center'})">
+          <i data-lucide="archive"></i><span>أرشيف الشهور</span>
+        </button>
+        <button type="button" class="dashboard-action" onclick="document.getElementById('employee-payroll-table')?.scrollIntoView({behavior:'smooth',block:'start'})">
+          <i data-lucide="file-spreadsheet"></i><span>كشف الرواتب</span>
+        </button>
+        <button type="button" class="dashboard-action" onclick="openUsersModal()">
+          <i data-lucide="user-cog"></i><span>المستخدمون والصلاحيات</span>
+        </button>
+        <button type="button" class="dashboard-action" onclick="exportFullBackupJson()">
+          <i data-lucide="database-backup"></i><span>تصدير نسخة احتياطية</span>
+        </button>
+        <label class="dashboard-action" for="backup-json-input" role="button" tabindex="0">
+          <i data-lucide="database-restore"></i><span>استيراد نسخة احتياطية</span>
+        </label>
+        <button type="button" class="dashboard-action" onclick="downloadTemplateExcel()">
+          <i data-lucide="file-spreadsheet"></i><span>تحميل نموذج Excel</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="dashboard-section-heading" aria-label="إعدادات التشغيل">
+      <div class="dashboard-section-icon"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></div>
+      <div>
+        <h3>إعدادات التشغيل</h3>
+        <p>استيراد بيانات البصمة وضبط قواعد الدوام قبل مراجعة النتائج.</p>
+      </div>
+      <span class="dashboard-section-step">01 / SETUP</span>
+    </section>
+
+    <!-- القسم الأول: رفع الملف وضبط سياسات الدوام -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 dashboard-setup-grid">
+
+      <!-- بطاقة رفع ملف البصمة -->
+      <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+              <i data-lucide="fingerprint" class="w-5 h-5 text-cyan-600"></i>
+              1. استيراد ملف البصمة (Excel / CSV)
+            </h2>
+            <span id="file-badge" class="hidden text-xs bg-emerald-50 text-emerald-700 font-bold px-2.5 py-1 rounded-full border border-emerald-200">
+              تم التحميل
+            </span>
+          </div>
+
+          <label id="drop-zone" for="excel-input" class="mt-2 flex flex-col items-center justify-center border-2 border-dashed border-cyan-300 hover:border-emerald-500 bg-cyan-50/35 hover:bg-emerald-50/45 rounded-xl p-6 text-center cursor-pointer transition group">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center mb-3 group-hover:scale-105 transition shadow-xs">
+              <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-700">اضغط لاختيار ملف الإكسل أو اسحبه هنا</p>
+            <p class="text-xs text-slate-500 mt-1">يدعم صيغ .xlsx, .xls, .csv الصادرة من أجهزة البصمة</p>
+            <p id="selected-filename" class="text-xs font-bold text-emerald-700 mt-2 truncate max-w-full"></p>
+            <input id="excel-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+          </label>
+        </div>
+
+        <div class="mt-4 bg-sky-50/85 border border-sky-200/80 rounded-xl p-3 text-xs text-sky-950 space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <i data-lucide="database" class="w-4 h-4 text-sky-600 shrink-0"></i>
+            بداية نظيفة لكل شهر + أرشيف محفوظ:
+          </p>
+          <p class="text-sky-900/90 leading-relaxed">
+            يبدأ البرنامج فارغاً وجاهزاً للشهر الجديد عند الفتح، مع حفظ كل الشهور السابقة تلقائياً للرجوع إليها في أي وقت.
+          </p>
+        </div>
+      </div>
+
+      <!-- بطاقة إعدادات قواعد الدوام والرواتب -->
+      <div id="settings-card" class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+          <h2 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-violet-600"></i>
+            2. قواعد الدوام والإجازات واحتساب التأخير والإضافي
+          </h2>
+          <span id="shift-settings-save-state" class="ofaq-phase4-save-state" aria-live="polite"></span>
+          <button id="btn-reset-settings" onclick="resetSettings()" class="text-xs text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer">
+            استعادة الافتراضي
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5">
+              <i data-lucide="sunrise" class="w-3.5 h-3.5 text-amber-500"></i>
+              بداية الشفت الرسمي
+            </label>
+            <input type="time" id="cfg-start" value="09:00" onchange="saveShiftSettingsAndRecalculate()" class="cfg-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5">
+              <i data-lucide="sunset" class="w-3.5 h-3.5 text-orange-500"></i>
+              نهاية الشفت الرسمي
+            </label>
+            <input type="time" id="cfg-end" value="17:00" onchange="saveShiftSettingsAndRecalculate()" class="cfg-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5">
+              <i data-lucide="hourglass" class="w-3.5 h-3.5 text-cyan-600"></i>
+              فترة السماح (دقيقة)
+            </label>
+            <input type="number" id="cfg-grace" value="15" min="0" max="120" onchange="saveShiftSettingsAndRecalculate()" class="cfg-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5">
+              <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-indigo-600"></i>
+              أيام احتساب الشهر
+            </label>
+            <input type="number" id="cfg-days" value="30" min="1" max="31" onchange="saveShiftSettingsAndRecalculate()" class="cfg-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-emerald-700 mb-1 flex items-center gap-1.5">
+              <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+              أيام الإجازة بالشهر (مدفوعة)
+            </label>
+            <input type="number" id="cfg-allowed-leaves" value="4" min="0" max="15" onchange="saveShiftSettingsAndRecalculate()" class="cfg-input w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3 py-2 text-sm font-extrabold text-emerald-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5">
+              <i data-lucide="trending-down" class="w-3.5 h-3.5 text-rose-600"></i>
+              معامل خصم التأخير
+            </label>
+            <select id="cfg-late-mult" onchange="saveShiftSettingsAndRecalculate()" class="cfg-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+              <option value="1" selected>1x (دقيقة بدقيقة)</option>
+              <option value="1.5">1.5x (ساعة ونصف)</option>
+              <option value="2">2x (مضاعف)</option>
+              <option value="0.25day">خصم ربع يوم (عن كل يوم تأخير)</option>
+              <option value="0.5day">خصم نص يوم (عن كل يوم تأخير)</option>
+              <option value="1day">خصم يوم كامل (عن كل يوم تأخير)</option>
+              <option value="0">بدون خصم تأخير</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-3 border-t border-slate-100 items-center">
+          <div>
+            <label class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-600"></i>
+              معامل الوقت الإضافي
+            </label>
+            <select id="cfg-ot-mult" onchange="saveShiftSettingsAndRecalculate()" class="cfg-input w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+              <option value="0">لا يحتسب إضافي</option>
+              <option value="1">1x (ساعة عادية)</option>
+              <option value="1.25">1.25x (ساعة وربع)</option>
+              <option value="1.5" selected>1.5x (ساعة ونصف)</option>
+              <option value="2">2x (ساعتين)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5 text-xs text-slate-600">
+            <div class="flex items-center justify-between">
+              <span>ساعات الشفت اليومي: <strong id="display-shift-hours" class="text-slate-900">8.0 ساعة</strong></span>
+              <span>المطلوب حضوره: <strong id="display-req-days" class="text-emerald-700">26 يوم</strong></span>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="cfg-deduct-early" checked onchange="saveShiftSettingsAndRecalculate()" class="cfg-input rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+              <span class="font-semibold text-slate-700">احتساب الانصراف المبكر ضمن التأخيرات</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="dashboard-section-heading dashboard-summary-heading" aria-label="ملخص المؤشرات">
+      <div class="dashboard-section-icon"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i></div>
+      <div>
+        <h3>ملخص الأداء</h3>
+        <p>نظرة سريعة على الموظفين وساعات العمل والتأخيرات وصافي الرواتب.</p>
+      </div>
+      <span class="dashboard-section-step">02 / OVERVIEW</span>
+    </section>
+
+    <!-- بطاقات الإحصائيات السريعة (KPIs) -->
+    <div id="kpi-section" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+          <i data-lucide="users" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-500">إجمالي الموظفين</p>
+          <p id="kpi-employees" class="text-xl font-extrabold text-blue-900">0</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-teal-100 shadow-sm flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+          <i data-lucide="clock" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-500">إجمالي ساعات العمل</p>
+          <p id="kpi-hours" class="text-xl font-extrabold text-teal-900">0 س</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-rose-100 shadow-sm flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-circle" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-500">إجمالي التأخيرات</p>
+          <p id="kpi-late" class="text-xl font-extrabold text-rose-600">0 د</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <i data-lucide="banknote" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-500">صافي الرواتب المستحقة</p>
+          <p id="kpi-payroll" class="text-xl font-extrabold text-emerald-700">0 ج.م</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="kpi-detail-section" class="grid grid-cols-1 sm:grid-cols-3 gap-3" aria-label="تفاصيل الحضور والغياب">
+      <div class="kpi-detail-card">
+        <span class="kpi-detail-icon kpi-detail-icon-green"><i data-lucide="user-check" class="w-4 h-4"></i></span>
+        <div><p>موظفون لديهم أيام حضور</p><strong id="kpi-attendance-employees">0</strong></div>
+      </div>
+      <div class="kpi-detail-card">
+        <span class="kpi-detail-icon kpi-detail-icon-teal"><i data-lucide="calendar-check" class="w-4 h-4"></i></span>
+        <div><p>إجمالي أيام الحضور</p><strong id="kpi-present-days">0 يوم</strong></div>
+      </div>
+      <div class="kpi-detail-card">
+        <span class="kpi-detail-icon kpi-detail-icon-rose"><i data-lucide="calendar-x" class="w-4 h-4"></i></span>
+        <div><p>إجمالي أيام الغياب غير المبرر</p><strong id="kpi-absence-days">0 يوم</strong></div>
+      </div>
+    </div>
+
+    <section class="dashboard-insights-grid" aria-label="تحليلات لوحة التحكم">
+      <article class="dashboard-insight-card dashboard-trend-card">
+        <div class="dashboard-insight-head">
+          <div>
+            <span class="dashboard-insight-kicker">ATTENDANCE ANALYTICS</span>
+            <h3>اتجاه الحضور اليومي</h3>
+            <p>عدد سجلات الحضور والغياب حسب الأيام المسجلة في الملف الحالي.</p>
+          </div>
+          <span class="dashboard-insight-icon dashboard-insight-icon-blue"><i data-lucide="chart-no-axes-column-increasing" class="w-5 h-5"></i></span>
+        </div>
+        <div id="dashboard-attendance-chart" class="dashboard-chart-area" aria-live="polite">
+          <div class="dashboard-chart-empty">ارفع ملف البصمة لعرض تحليل الحضور.</div>
+        </div>
+        <div class="dashboard-chart-legend">
+          <span><i class="legend-dot legend-present"></i> حضور</span>
+          <span><i class="legend-dot legend-absent"></i> غياب / بصمة غير مكتملة</span>
+        </div>
+        <div class="attendance-employee-panel">
+          <div class="attendance-employee-head">
+            <div>
+              <h4>تفاصيل حضور الموظفين</h4>
+              <p>ملخص أيام الحضور والغياب لكل موظف في الملف الحالي</p>
+            </div>
+            <label class="attendance-employee-search">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <input id="attendance-employee-search" type="search" placeholder="ابحث باسم الموظف..." oninput="filterAttendanceEmployeeRows(this.value)" />
+            </label>
+          </div>
+          <div class="attendance-employee-table-wrap">
+            <table class="attendance-employee-table">
+              <thead><tr>
+                <th>اسم الموظف</th><th>أيام الحضور</th><th>أيام الغياب</th><th>نسبة الحضور</th><th>الحالة</th>
+              </tr></thead>
+              <tbody id="attendance-employee-rows">
+                <tr><td colspan="5" class="attendance-employee-empty">ارفع ملف البصمة لعرض أسماء الموظفين وتفاصيل حضورهم.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="attendance-employee-foot" id="attendance-employee-count">0 موظف</div>
+        </div>
+      </article>
+
+      <article class="dashboard-insight-card">
+        <div class="dashboard-insight-head">
+          <div>
+            <span class="dashboard-insight-kicker">PAYROLL OVERVIEW</span>
+            <h3>أعلى 5 رواتب صافية</h3>
+            <p>مقارنة الرواتب الصافية للموظفين في البيانات الحالية.</p>
+          </div>
+          <span class="dashboard-insight-icon dashboard-insight-icon-green"><i data-lucide="wallet" class="w-5 h-5"></i></span>
+        </div>
+        <div id="dashboard-payroll-chart" class="dashboard-payroll-chart" aria-live="polite">
+          <div class="dashboard-chart-empty">ستظهر مقارنة الرواتب بعد تحميل البيانات.</div>
+        </div>
+      </article>
+
+      <article class="dashboard-insight-card dashboard-ops-card">
+        <div class="dashboard-insight-head">
+          <div>
+            <span class="dashboard-insight-kicker">WORKFORCE SNAPSHOT</span>
+            <h3>مؤشرات التشغيل</h3>
+            <p>ملخص سريع لحالة بيانات الشهر الحالي.</p>
+          </div>
+          <span class="dashboard-insight-icon dashboard-insight-icon-violet"><i data-lucide="activity" class="w-5 h-5"></i></span>
+        </div>
+        <div id="dashboard-ops-metrics" class="dashboard-ops-metrics">
+          <div class="dashboard-ops-metric"><span>الموظفون المسجلون</span><strong>0</strong></div>
+          <div class="dashboard-ops-metric"><span>موظفون لديهم حضور</span><strong>0</strong></div>
+          <div class="dashboard-ops-metric"><span>أيام الغياب غير المبرر</span><strong>0</strong></div>
+          <div class="dashboard-ops-metric"><span>إجمالي دقائق التأخير</span><strong>0</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-section-heading dashboard-table-heading" aria-label="تفاصيل الموظفين">
+      <div class="dashboard-section-icon"><i data-lucide="users-round" class="w-5 h-5"></i></div>
+      <div>
+        <h3>تفاصيل الموظفين والرواتب</h3>
+        <p>راجع سجلات الحضور والاستحقاقات وعدّل البيانات من الجدول التفصيلي.</p>
+      </div>
+      <span class="dashboard-section-step">03 / DETAILS</span>
+    </section>
+
+    <!-- جدول الموظفين والرواتب -->
+    <div id="employee-payroll-table" class="bg-white rounded-2xl shadow-sm border border-slate-200">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4 bg-white rounded-t-2xl">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
+            <i data-lucide="table-2" class="w-5 h-5 text-indigo-600"></i>
+            كشف الحضور والإجازات واحتساب الرواتب التفصيلي
+          </h3>
+          <p id="active-month-label" class="text-xs text-slate-500 mt-0.5">الشاشة جاهزة لشهر جديد • اختر شهراً من الأرشيف المحفوظ للرجوع إليه عند الضرورة</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-new-month" onclick="startNewMonthWorkspace()" title="تفريغ الشاشة لبدء شهر جديد مع الحفاظ على الأرشيف" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer">
+            <i data-lucide="calendar-plus" class="w-4 h-4 text-lime-200"></i>
+            شهر جديد
+          </button>
+
+          <div class="relative flex items-center">
+            <i data-lucide="calendar-search" class="w-4 h-4 text-indigo-600 absolute right-3 pointer-events-none"></i>
+            <select id="month-archive-select" onchange="loadSavedMonth(this.value)" class="pr-9 pl-8 py-2 text-xs sm:text-sm font-bold text-indigo-950 rounded-lg border border-indigo-300 bg-indigo-50/60 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none min-w-[185px] cursor-pointer">
+              <option value="">-- الشهور المحفوظة (0) --</option>
+            </select>
+          </div>
+
+          <button id="btn-delete-month" onclick="deleteCurrentSavedMonth()" title="حذف الشهر المحدد من الأرشيف" class="flex items-center gap-1 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-bold px-2.5 py-2 rounded-lg transition cursor-pointer">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            حذف الشهر
+          </button>
+
+          <div class="relative flex items-center">
+            <i data-lucide="user-check" class="w-4 h-4 text-emerald-600 absolute right-3 pointer-events-none"></i>
+            <select id="employee-select" onchange="renderTable()" class="pr-9 pl-8 py-2 text-xs sm:text-sm font-bold text-slate-800 rounded-lg border border-emerald-300 bg-emerald-50/40 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none min-w-[220px] sm:min-w-[250px] cursor-pointer">
+              <option value="ALL">-- جميع الموظفين (0 موظف) --</option>
+            </select>
+          </div>
+
+          <div class="relative flex items-center ofaq-table-filter">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none"></i>
+            <input id="employee-search" type="search" oninput="renderTable()" placeholder="ابحث بالاسم أو الكود..."
+              aria-label="البحث عن موظف بالاسم أو الكود"
+              class="pr-9 pl-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 bg-white text-slate-800 outline-none focus:ring-2 focus:ring-teal-500 min-w-[190px] w-full sm:w-[220px]" />
+          </div>
+          <div class="relative flex items-center ofaq-table-filter">
+            <i data-lucide="list-filter" class="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none"></i>
+            <select id="attendance-filter" onchange="renderTable()" aria-label="فلترة حالة الموظف"
+              class="pr-9 pl-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 bg-white text-slate-800 outline-none focus:ring-2 focus:ring-teal-500 min-w-[160px] cursor-pointer">
+              <option value="ALL">كل الحالات</option>
+              <option value="absence">لديه غياب</option>
+              <option value="late">لديه تأخير</option>
+              <option value="overtime">لديه وقت إضافي</option>
+              <option value="regular">منتظم</option>
+            </select>
+          </div>
+          <span id="employee-results-count" class="text-xs font-bold text-slate-500 whitespace-nowrap">0 موظف</span>
+
+          <button onclick="printSelectedEmployeeReport()" class="flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer">
+            <i data-lucide="file-text" class="w-4 h-4 text-amber-200"></i>
+            طباعة كشف الموظف
+          </button>
+
+          <button id="btn-bulk-salary" onclick="openBulkSalaryModal()" class="flex items-center gap-1.5 bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition cursor-pointer shadow-xs">
+            <i data-lucide="coins" class="w-4 h-4 text-violet-200"></i>
+            تعيين راتب موحد
+          </button>
+
+          <button onclick="exportPayrollExcel()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4 text-lime-200"></i>
+            تصدير كشف الرواتب Excel
+          </button>
+
+          <button onclick="printFullReport()" class="flex items-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition cursor-pointer shadow-xs">
+            <i data-lucide="printer" class="w-4 h-4 text-sky-200"></i>
+            طباعة الكشف العام
+          </button>
+        </div>
+      </div>
+
+      <div class="payroll-table-caption px-4 py-2 text-xs text-slate-600">
+        <span class="font-semibold">كشف الرواتب — عرض متكيف مع مساحة الشاشة</span>
+      </div>
+
+      <div id="main-table-scroll" class="table-scroll-wrapper">
+        <table class="payroll-responsive-table w-full text-right border-collapse">
+          <thead>
+            <tr class="bg-[#061524] text-white text-xs font-bold">
+              <th class="py-3.5 px-2.5 whitespace-nowrap">#</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap sticky right-0 bg-[#061524] z-20 shadow-xs ofaq-sticky-employee">الموظف</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">أيام الحضور</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">أيام الغياب</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">ساعات العمل</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">ساعات التأخير</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">ساعات إضافية</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap bg-blue-950/80">الراتب الأساسي</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">خصم غياب/تأخير</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-emerald-300">قيمة الإضافي</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-amber-200">بدل سهر</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-cyan-200">عمولات بيع</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-rose-200">السلف (-)</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap">حوافز / خصم</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap bg-emerald-900 text-emerald-100">صافي الراتب</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">المراجعة</th>
+            </tr>
+          </thead>
+          <tbody id="employees-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <tr>
+              <td colspan="16" class="py-16 text-center text-slate-400">
+                <div class="flex flex-col items-center justify-center max-w-md mx-auto">
+                  <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-3 text-emerald-600">
+                    <i data-lucide="layers" class="w-8 h-8"></i>
+                  </div>
+                  <p class="text-base font-bold text-slate-700">الجدول جاهز لبدء شهر جديد</p>
+                  <p class="text-xs text-slate-500 mt-1 mb-4">ارفع ملف البصمة للشهر الجديد من الأعلى، أو اختر شهراً سابقاً من قائمة "الشهور المحفوظة" للرجوع إليه.</p>
+                  <button onclick="loadDemoData()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition cursor-pointer flex items-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4 text-amber-200"></i>
+                    تشغيل بيانات تجريبية
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <section id="employee-management-screen" class="hidden space-y-6" aria-label="إدارة الموظفين">
+      <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="dashboard-eyebrow">OFAQ SYSTEMS / PEOPLE</p><h2 class="text-2xl font-black text-slate-900">إدارة الموظفين</h2><p class="text-sm text-slate-500 mt-1">ملفات الموظفين وبياناتهم الوظيفية وحالة التعيين.</p></div><div class="flex gap-2"><button type="button" onclick="showDashboardHome()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-bold">لوحة التحكم</button><button type="button" onclick="openEmployeeProfileModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">إضافة موظف</button></div></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4"><div class="bg-white border border-slate-200 rounded-2xl p-5"><p class="text-xs text-slate-500 font-bold">إجمالي الملفات</p><strong id="directory-total" class="block text-2xl text-slate-900 mt-2">0</strong></div><div class="bg-white border border-slate-200 rounded-2xl p-5"><p class="text-xs text-slate-500 font-bold">على رأس العمل</p><strong id="directory-active" class="block text-2xl text-emerald-700 mt-2">0</strong></div><div class="bg-white border border-slate-200 rounded-2xl p-5"><p class="text-xs text-slate-500 font-bold">مؤرشفون</p><strong id="directory-archived" class="block text-2xl text-slate-500 mt-2">0</strong></div></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-3 items-center"><div class="relative flex-1 min-w-[220px]"><i data-lucide="search" class="w-4 h-4 absolute right-3 top-3 text-slate-400"></i><input id="directory-search" oninput="renderEmployeeDirectory()" type="search" placeholder="ابحث بالاسم أو الكود أو القسم" class="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-300 text-sm"></div><select id="directory-status" onchange="renderEmployeeDirectory()" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="all">كل الحالات</option><option value="active">على رأس العمل</option><option value="archived">مؤرشف</option></select><span id="directory-count" class="text-xs font-bold text-slate-500"></span></div>
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[850px] text-right"><thead class="bg-slate-900 text-white text-xs"><tr><th class="p-4">الموظف</th><th class="p-4">الكود</th><th class="p-4">المسمى الوظيفي</th><th class="p-4">القسم</th><th class="p-4">رقم التواصل</th><th class="p-4">الحالة</th><th class="p-4">الإجراءات</th></tr></thead><tbody id="directory-tbody" class="divide-y divide-slate-100 text-sm"></tbody></table></div><div id="directory-empty" class="hidden p-12 text-center text-slate-500"><strong class="block">لا توجد ملفات موظفين بعد</strong><p class="text-xs mt-1">أضف موظفًا جديدًا أو استورد بيانات الحضور لعرض الموظفين.</p></div></div>
+      <p class="text-xs text-slate-400">ملاحظة: ملفات الموظفين تُحفظ محليًا في هذه النسخة. ربطها بقاعدة البيانات سيتم في مرحلة تكامل الـ Backend.</p>
+    </section>
+</main>
+
+  <!-- الشريط السفلي (Footer) -->
+  <footer id="app-footer" class="hidden content-layer mt-auto bg-gradient-to-l from-[#051220] via-[#0b253f] to-[#064e3b] text-white border-t-2 border-emerald-500/40 shadow-2xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-center text-center">
+      <div class="space-y-1">
+        <div class="text-sm sm:text-base font-black text-emerald-300 tracking-wide flex items-center justify-center gap-2 flex-wrap">
+          <span>Ofaq Systems</span>
+          <span class="text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-300/35 px-3 py-0.5 rounded-full">
+            Human Resources
+          </span>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-200 font-semibold">
+          منظومة إدارة الحضور والانصراف و الرواتب • <span dir="ltr">01007292244</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة إدارة المستخدمين والصلاحيات -->
+  <div id="users-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-[#061524] text-white px-5 py-4 flex items-center justify-between gap-2 flex-wrap border-b border-purple-500/30">
+        <div class="flex items-center gap-2">
+          <i data-lucide="user-cog" class="w-5 h-5 text-purple-400"></i>
+          <h3 class="text-base sm:text-lg font-extrabold text-purple-200">إدارة المستخدمين والصلاحيات</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="togglePasswordBox()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg transition cursor-pointer shadow-xs">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            تغيير كلمة المرور
+          </button>
+          <button onclick="closeUsersModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-6">
+        <form id="password-change-form" onsubmit="changeUserPasswordSubmit(event)" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="key-round" class="w-4 h-4 text-emerald-700"></i>
+              تغيير وتعديل كلمة المرور
+            </h4>
+            <span id="pwd-change-hint" class="text-[11px] font-bold text-emerald-800"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">اختر الحساب</label>
+              <select id="pwd-target-user" onchange="toggleCurrentPasswordField()"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+              </select>
+            </div>
+
+            <div id="pwd-current-wrapper">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">كلمة المرور الحالية</label>
+              <input type="password" id="pwd-current-input" placeholder="كلمة المرور الحالية"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500 bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">كلمة المرور الجديدة</label>
+              <input type="text" id="pwd-new-input" required placeholder="أدخل كلمة المرور الجديدة"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500 bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">تأكيد كلمة المرور</label>
+              <input type="text" id="pwd-confirm-input" required placeholder="أعد إدخال الجديدة"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500 bg-white" />
+            </div>
+          </div>
+
+          <p id="pwd-change-msg" class="hidden text-xs font-bold rounded-lg px-3 py-2"></p>
+
+          <div class="flex justify-end">
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg transition cursor-pointer">
+              حفظ كلمة المرور الجديدة
+            </button>
+          </div>
+        </form>
+
+        <div id="admin-users-management-section" class="space-y-6">
+          <form onsubmit="addNewUser(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+            <h4 class="text-sm font-extrabold text-slate-800">إضافة مستخدم جديد</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="new-user-name" required placeholder="الاسم الكامل"
+                class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-purple-500" />
+              <input type="text" id="new-user-username" required placeholder="اسم الدخول (إنجليزي)"
+                class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-purple-500" />
+              <input type="password" id="new-user-password" required placeholder="كلمة المرور"
+                class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-purple-500" />
+              <select id="new-user-role" onchange="applyRolePresetToForm(this.value)"
+                class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-purple-500 bg-white">
+                <option value="hr">محاسب / HR</option>
+                <option value="viewer">مراجع / عرض فقط</option>
+                <option value="admin">مدير النظام</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-bold text-slate-700 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="perm-payroll" checked class="rounded text-purple-600 w-4 h-4" />
+                تعديل الرواتب والسلف وبدل السهر والعمولات
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="perm-attendance" checked class="rounded text-purple-600 w-4 h-4" />
+                استيراد البصمة وتسوية البصمات المنسية
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="perm-settings" class="rounded text-purple-600 w-4 h-4" />
+                تعديل قواعد الدوام والإجازات
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="perm-archive" class="rounded text-purple-600 w-4 h-4" />
+                حذف الشهور واستيراد النسخ الاحتياطية
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="perm-users" class="rounded text-purple-600 w-4 h-4" />
+                إدارة المستخدمين والصلاحيات
+              </label>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg transition cursor-pointer">
+                حفظ المستخدم
+              </button>
+            </div>
+          </form>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-800 mb-2">الحسابات المسجلة</h4>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-right border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                    <th class="py-2.5 px-3">الاسم</th>
+                    <th class="py-2.5 px-3">اسم الدخول</th>
+                    <th class="py-2.5 px-3">الدور</th>
+                    <th class="py-2.5 px-3">الصلاحيات</th>
+                    <th class="py-2.5 px-3 text-center">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة ورقة مراجعة الموظف ومطابقة الخصم بنفسه (Modal) -->
+  <div id="details-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 no-print">
+    <div id="review-modal-card" class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-[#061524] text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/30">
+        <div>
+          <h3 id="modal-emp-name" class="text-base sm:text-lg font-extrabold text-emerald-300 flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-400"></i>
+            <span>ورقة مراجعة الحضور والتأخيرات ومطابقة الخصم</span>
+          </h3>
+          <p id="modal-emp-sub" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="printReviewModalForm()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-xs">
+            <i data-lucide="printer" class="w-4 h-4 text-indigo-100"></i>
+            طباعة ورقة المراجعة
+          </button>
+          <button onclick="printEmployeeAuditSheet()" class="flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-xs">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            طباعة كشف الموظف (تحركات + راتب)
+          </button>
+          <button onclick="printPayslip()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-xs">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            طباعة مفردات المرتب
+          </button>
+          <button onclick="closeDetailsModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="modal-formula-box" class="bg-indigo-50/90 border-b border-indigo-200 px-5 py-3 text-xs text-indigo-950">
+      </div>
+
+      <div id="modal-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 p-3.5 bg-slate-50 border-b border-slate-200 text-center">
+      </div>
+
+      <div class="p-4 overflow-auto flex-1">
+        <table class="min-w-[950px] w-full text-right border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+              <th class="py-2.5 px-2.5">التاريخ</th>
+              <th class="py-2.5 px-2.5">اليوم</th>
+              <th class="py-2.5 px-2.5 text-center">حضور (تعديل)</th>
+              <th class="py-2.5 px-2.5 text-center">انصراف (تعديل)</th>
+              <th class="py-2.5 px-2.5 text-center">ساعات العمل</th>
+              <th class="py-2.5 px-2.5 text-center">التأخير / المبكر</th>
+              <th class="py-2.5 px-2.5 text-center text-rose-700">خصم اليوم</th>
+              <th class="py-2.5 px-2.5 text-center text-emerald-700">الإضافي</th>
+              <th class="py-2.5 px-2.5 text-center">الحالة</th>
+              <th class="py-2.5 px-2.5">ملاحظة / سبب التسوية</th>
+              <th class="py-2.5 px-2.5 text-center">إعادة</th>
+            </tr>
+          </thead>
+          <tbody id="modal-days-tbody" class="divide-y divide-slate-100">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تعيين راتب موحد -->
+  <div id="bulk-salary-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-800 mb-1 flex items-center gap-2">
+        <i data-lucide="coins" class="w-5 h-5 text-amber-500"></i>
+        تعيين راتب أساسي موحد
+      </h3>
+      <p class="text-xs text-slate-500 mb-4">سيتم تطبيق هذا الراتب على جميع الموظفين الظاهرين في القائمة (يمكنك تعديل أي موظف بشكل فردي لاحقاً).</p>
+      <input type="number" id="bulk-salary-input" placeholder="أدخل قيمة الراتب بالجنيه مثلاً: 6000" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none mb-4" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeBulkSalaryModal()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">إلغاء</button>
+        <button onclick="applyBulkSalary()" class="px-5 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">تطبيق على الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- منطقة مخصصة للطباعة فقط -->
+  <div id="employee-profile-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"><form onsubmit="saveEmployeeProfile(event)" class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl shadow-2xl p-6 space-y-4"><div class="flex items-center justify-between"><div><h3 id="employee-profile-modal-title" class="text-xl font-black text-slate-900">إضافة موظف جديد</h3><p class="text-xs text-slate-500 mt-1">أدخل البيانات الأساسية والوظيفية.</p></div><button type="button" onclick="closeEmployeeProfileModal()" class="text-slate-400 text-2xl">×</button></div><input type="hidden" id="profile-original-key"><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="text-xs font-bold text-slate-600">اسم الموظف *<input id="profile-name" required maxlength="100" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">كود الموظف *<input id="profile-code" required maxlength="40" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">المسمى الوظيفي<input id="profile-title" maxlength="100" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">القسم<input id="profile-department" maxlength="100" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">رقم الهاتف<input id="profile-phone" type="tel" maxlength="30" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm" dir="ltr"></label><label class="text-xs font-bold text-slate-600">البريد الإلكتروني<input id="profile-email" type="email" maxlength="120" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm" dir="ltr"></label><label class="text-xs font-bold text-slate-600">تاريخ التعيين<input id="profile-hire-date" type="date" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">الحالة<select id="profile-status" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"><option value="active">على رأس العمل</option><option value="archived">مؤرشف</option></select></label></div><label class="block text-xs font-bold text-slate-600">ملاحظات<textarea id="profile-notes" rows="3" maxlength="1000" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea></label><div class="flex justify-end gap-2"><button type="button" onclick="closeEmployeeProfileModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button><button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black">حفظ بيانات الموظف</button></div></form></div>
+
+  <div id="print-area" class="hidden"></div>
+
+  
+
+  <div id="ofaq-import-preview" aria-hidden="true">
+    <div class="preview-panel" role="dialog" aria-modal="true" aria-labelledby="ofaq-preview-title">
+      <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="ofaq-preview-title" class="text-lg font-black text-slate-800">معاينة ملف البصمة قبل الاستيراد</h2>
+          <p id="ofaq-preview-summary" class="text-xs text-slate-500 mt-1">راجع البيانات قبل اعتمادها داخل النظام.</p>
+        </div>
+        <button type="button" onclick="closeAttendancePreview()" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">إغلاق</button>
+      </div>
+      <div class="p-4">
+        <div id="ofaq-preview-warnings" class="mb-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3 hidden"></div>
+        <div class="overflow-auto border border-slate-200 rounded-xl max-h-[48vh]">
+          <table><thead id="ofaq-preview-head"></thead><tbody id="ofaq-preview-body"></tbody></table>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+          <p class="text-xs text-slate-500">المعاينة تعرض أول 8 سجلات فقط. لن يتم اعتماد الملف قبل الضغط على تأكيد الاستيراد.</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeAttendancePreview()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold text-xs">إلغاء</button>
+            <button type="button" onclick="confirmAttendanceImport()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs">تأكيد الاستيراد</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
