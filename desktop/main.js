@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const { machineIdSync } = require('node-machine-id');
 
 const APP_ID = 'com.ofaqsystems.hr';
-let configuredApi = 'https://YOUR-LICENSE-DOMAIN.example.com';
+let configuredApi = 'https://ofaq-license-service.anasmohamedgouda99.workers.dev';
 try {
   const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
   if (cfg.licenseApiUrl) configuredApi = cfg.licenseApiUrl;
