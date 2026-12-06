@@ -1,6 +1,7 @@
 name = "ofaq-license-service"
 main = "worker.js"
 compatibility_date = "2026-12-05"
+keep_vars = true
 
 [assets]
 directory = "./public"
@@ -13,3 +14,16 @@ binding = "DB"
 database_name = "ofaq-licenses"
 database_id = "ff602736-60e5-4894-8e51-9df6029b6f3c"
 migrations_dir = "migrations"
+
+[vars]
+OFAQ_PUBLIC_KEY = '''
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1txEWTfpWVGwGiEcYSHz
+S1rsFVHPBRoa6yly2JU0zaCwiC2Io3ANQWro6nAlKqVkROplNtr6d87wx53DoGHU
+ZmK/HIOSvVJj32HfLQ6lPZnyJoGXpG58O7M80gyVU1h0XFqKrIAzNQbBcJPYeufm
+vn/XTl6SpbPTUx5+/HBXXCL9KqtJNZeCZR3ay05vBtumEuNXNsbhrQr1Y8EQGq/+
+7BXct7Irsd/TQud4Cgi5HqTwZT2b2Q4+cRe6t0TOgIC5uh9g4Sx8uFz/s3teEdlz
+My2Cu3dCgLSnFLAtmE9kADEyJokPOIDy8W5tcBT/rSQ+kfHQo3RjF2ejm8U8IMwd
+pQIDAQAB
+-----END PUBLIC KEY-----
+'''
