@@ -49,21 +49,21 @@ async function handle(request, env) {
     const fresh = await env.DB.prepare("SELECT * FROM licenses WHERE id=?").bind(row.id).first();
     return json({token:await signLicense(env,fresh,deviceId)});
   }
-  if (url.pathname === "/api/refresh" && request.method === "POST") {
+  if (url.pathname === "/api/refresh" && request.method === "POST") { let refreshStage="request";
     const body=await request.json().catch(()=>({}));
     try {
       const [encoded,signature]=String(body.token||"").split(".");
       if(!encoded||!signature||!env.OFAQ_PUBLIC_KEY) throw new Error("bad token");
       const pem=env.OFAQ_PUBLIC_KEY.replace(/-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----|\s/g,"");
-      const der=Uint8Array.from(atob(pem),c=>c.charCodeAt(0));
+      refreshStage="public-key"; const der=Uint8Array.from(atob(pem),c=>c.charCodeAt(0));
       const publicKey=await crypto.subtle.importKey("spki",der,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
-      const valid=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",publicKey,unb64u(signature),enc.encode(encoded));
+      refreshStage="signature"; const valid=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",publicKey,unb64u(signature),enc.encode(encoded));
       if(!valid) throw new Error("bad signature");
-      const payload=JSON.parse(new TextDecoder().decode(unb64u(encoded)));
-      const row=await env.DB.prepare("SELECT * FROM licenses WHERE id=?").bind(payload.licenseId).first();
+      refreshStage="payload"; const payload=JSON.parse(new TextDecoder().decode(unb64u(encoded)));
+      refreshStage="record"; const row=await env.DB.prepare("SELECT * FROM licenses WHERE id=?").bind(payload.licenseId).first();
       if(!row||row.status!=="active"||row.device_id!==body.deviceId||payload.deviceId!==body.deviceId||(row.expires_at&&Date.now()>row.expires_at)) throw new Error("inactive");
-      return json({token:await signLicense(env,row,body.deviceId)});
-    } catch { return json({message:"الترخيص غير صالح أو تم إيقافه."},403); }
+      refreshStage="sign"; return json({token:await signLicense(env,row,body.deviceId)});
+    } catch { return json({message:"الترخيص غير صالح أو تم إيقافه.", reason:refreshStage},403); }
   }
   if (url.pathname.startsWith("/api/admin/")) {
     if(!isAdmin(request,env)) return json({message:"غير مصرح."},401);
