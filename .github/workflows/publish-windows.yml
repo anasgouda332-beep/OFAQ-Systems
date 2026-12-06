@@ -1,0 +1,42 @@
+name: Publish OFAQ Windows installer
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Windows build run ID
+        required: true
+        type: string
+      release_tag:
+        description: Existing release tag matching the installer version
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - name: Verify build and release target
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$RELEASE_TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          run="repos/$GH_REPO/actions/runs/$RUN_ID"
+          test "$(gh api "$run" --jq .conclusion)" = success
+          test "$(gh api "$run" --jq .path)" = .github/workflows/build-windows.yml
+          test "$(gh api "$run" --jq .head_sha)" = "$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)"
+      - uses: actions/download-artifact@v4
+        with:
+          name: OFAQ-Windows-Installers
+          path: installer
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Attach installer
+        run: |
+          file="installer/OFAQ-Systems-Setup-${RELEASE_TAG#v}.exe"
+          test -s "$file"
+          gh release upload "$RELEASE_TAG" "$file"
