@@ -1,6 +1,6 @@
 {
   "name": "ofaq-systems",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OFAQ Systems HR Desktop Application",
   "main": "main.js",
   "private": true,
