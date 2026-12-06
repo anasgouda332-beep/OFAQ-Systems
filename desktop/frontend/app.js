@@ -18,16 +18,9 @@ lucide.createIcons();
     }
 
 
-    function createInitialAdminPassword() {
-      const bytes = new Uint8Array(24);
-      crypto.getRandomValues(bytes);
-      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
-      return Array.from(bytes, b => alphabet[b % alphabet.length]).join('');
-    }
-
     let usersList = JSON.parse(ofaqLocalStorage.getItem(USERS_STORAGE_KEY) || 'null');
     if (!Array.isArray(usersList) || usersList.length === 0) {
-      const firstPassword = createInitialAdminPassword();
+      const firstPassword = '1234';
       usersList = [{
         id: 'u-admin',
         name: 'مدير النظام',
