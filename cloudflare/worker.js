@@ -54,7 +54,7 @@ async function handle(request, env) {
     try {
       const [encoded,signature]=String(body.token||"").split(".");
       if(!encoded||!signature||!env.OFAQ_PUBLIC_KEY) throw new Error("bad token");
-      const pem=env.OFAQ_PUBLIC_KEY.replace(/-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----|\\s/g,"");
+      const pem=env.OFAQ_PUBLIC_KEY.replace(/-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----|\s/g,"");
       const der=Uint8Array.from(atob(pem),c=>c.charCodeAt(0));
       const publicKey=await crypto.subtle.importKey("spki",der,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
       const valid=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",publicKey,unb64u(signature),enc.encode(encoded));
