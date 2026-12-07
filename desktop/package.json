@@ -1,6 +1,6 @@
 {
   "name": "ofaq-systems",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "OFAQ Systems HR Desktop Application",
   "main": "main.js",
   "private": true,
@@ -44,7 +44,8 @@
           ]
         }
       ],
-      "artifactName": "OFAQ-Systems-Setup-${version}.${ext}"
+      "artifactName": "OFAQ-Systems-Setup-${version}.${ext}",
+      "icon": "build/ofaq.ico"
     },
     "nsis": {
       "oneClick": false,
@@ -52,7 +53,9 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "OFAQ Systems",
-      "perMachine": false
+      "perMachine": false,
+      "installerIcon": "build/ofaq.ico",
+      "uninstallerIcon": "build/ofaq.ico"
     }
   }
 }
